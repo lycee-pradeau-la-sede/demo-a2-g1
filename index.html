@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Démo Node + PHP</title>
+</head>
+<body>
+  <h1>Démo Node.js + PHP (REST)</h1>
+  <button onclick="appeler('http://localhost:3000/api/hello')">Node</button>
+  <button onclick="appeler('http://localhost:8000/api/hello')">PHP</button>
+  <button onclick="appeler('http://localhost:3000/api/php')">Node → PHP</button>
+  <button onclick="appeler('http://localhost:8000/api/node')">PHP → Node</button>
+  <pre id="resultat"></pre>
+
+  <script>
+    async function appeler(url) {
+      const r = await fetch(url);
+      document.getElementById('resultat').textContent =
+        url + '\n' + JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
